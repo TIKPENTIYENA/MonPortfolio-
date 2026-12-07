@@ -564,12 +564,14 @@
         event.preventDefault();
         try {
           const updated = parseRecord(form, collection, record);
-          if (existing) siteData[collection][index] = updated;
-          else siteData[collection].push(updated);
-          assertPortfolio(siteData);
+          const candidate = copyData(siteData);
+          if (existing) candidate[collection][index] = updated;
+          else candidate[collection].push(updated);
+          assertPortfolio(candidate);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(candidate));
+          siteData = candidate;
           updateManager(collection);
           updateSiteFromDraft();
-          persistDraft();
           root.hidden = true;
           root.replaceChildren();
           $("#admin-message").textContent = `${schema.heading} enregistré ; aperçu mis à jour.`;

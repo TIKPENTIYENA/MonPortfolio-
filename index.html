@@ -143,11 +143,36 @@
   </footer>
 
   <button class="admin-launcher" id="admin-launcher" type="button" hidden>Mon espace</button>
-  <dialog id="admin-dialog" aria-labelledby="admin-title">
-    <div class="admin-shell">
+  <dialog id="admin-dialog" aria-labelledby="admin-auth-title">
+    <div class="admin-shell" id="admin-auth-panel">
       <div class="admin-header">
-        <div><p class="section-label">Administration locale</p><h2 id="admin-title">Mon espace.</h2><p>Modifiez le brouillon, vérifiez l’aperçu, puis exportez le JSON à pousser sur GitHub.</p></div>
-        <button class="admin-small-button" id="close-admin" type="button">Fermer</button>
+        <div>
+          <p class="section-label">Espace privé</p>
+          <h2 id="admin-auth-title">Connexion.</h2>
+          <p>Connectez-vous avec le compte administrateur autorisé.</p>
+        </div>
+        <button class="admin-small-button" type="button" data-close-admin>Fermer</button>
+      </div>
+      <form class="admin-login-form" id="admin-login-form">
+        <div class="admin-field">
+          <label for="admin-email">E-mail</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="admin-field">
+          <label for="admin-password">Mot de passe</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary" type="submit">Se connecter</button>
+      </form>
+      <p class="admin-message" id="auth-message" role="status" aria-live="polite"></p>
+    </div>
+    <div class="admin-shell" id="admin-shell" hidden>
+      <div class="admin-header">
+        <div><p class="section-label">Espace privé</p><h2 id="admin-title">Mon espace.</h2><p>Modifiez le brouillon, prévisualisez-le, puis publiez-le en ligne.</p></div>
+        <div class="admin-header-actions">
+          <button class="admin-small-button" id="signout-admin" type="button">Déconnexion</button>
+          <button class="admin-small-button" type="button" data-close-admin>Fermer</button>
+        </div>
       </div>
       <p class="admin-status" id="publish-status" role="status">Tout est publié</p>
       <div class="admin-stats" aria-label="Compteurs">
@@ -190,7 +215,7 @@
               <input id="upload-cv" type="file" accept="application/pdf,.pdf">
             </div>
           </div>
-          <p class="admin-help">Les modifications de profil s’affichent directement sur la page derrière ce panneau. L’espace admin fonctionne seulement en local.</p>
+          <p class="admin-help">Les modifications s’affichent en aperçu et restent en brouillon sur cet appareil jusqu’à leur publication.</p>
           <p class="admin-message" id="profile-message" aria-live="polite"></p>
         </form>
       </section>
@@ -215,13 +240,14 @@
       <p class="admin-message" id="admin-message" aria-live="polite"></p>
       <div class="admin-footer">
         <div class="admin-footer-group">
-          <button class="button button-primary" id="export-data" type="button">Exporter pour publier</button>
+          <button class="button button-primary" id="publish-data" type="button">Publier les modifications</button>
+          <button class="button" id="export-data" type="button">Exporter une copie JSON</button>
           <button class="button" id="import-data-button" type="button">Importer un JSON</button>
           <input class="visually-hidden" id="import-data" type="file" accept="application/json,.json">
         </div>
         <button class="admin-small-button" id="discard-draft" type="button">Annuler le brouillon</button>
       </div>
-      <p class="admin-help">L’export ne pousse pas sur GitHub : remplacez <code>data.json</code>, puis lancez `git add`, `git commit` et `git push`.</p>
+      <p class="admin-help">La publication met à jour les données du site. L’export JSON sert uniquement à créer une copie de sauvegarde.</p>
     </div>
   </dialog>
 

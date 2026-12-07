@@ -1,13 +1,15 @@
 # Portfolio — Dibé TIKPENTIYENA
 
-Site statique en français, sans framework ni dépendances :
+Portfolio statique en français, sans étape de compilation. L’espace d’administration en ligne utilise Supabase Auth et PostgreSQL lorsque ses paramètres sont configurés.
 
 - `index.html` : structure et métadonnées ;
 - `assets/css/styles.css` : présentation ;
-- `assets/js/app.js` : initialisation et tableau de bord local ;
+- `assets/js/app.js` : affichage, connexion et tableau de bord ;
 - `assets/js/portfolio-view.js` : rendu des sections du portfolio ;
 - `assets/js/validation.js` : validation du JSON et des liens ;
-- `data.json` : données du portfolio.
+- `assets/js/supabase-config.js` : URL publique, clé anon et identifiant autorisé ;
+- `data.json` : contenu initial / solution de repli ;
+- `supabase/schema.sql` : table et politiques d’accès RLS.
 
 Les fichiers de présentation, de logique et de contenu restent séparés pour faciliter l’évolution du site.
 
@@ -19,32 +21,27 @@ Dans PowerShell, à la racine du dossier :
 py -m http.server 8000
 ```
 
-Ouvrir ensuite `http://localhost:8000`. Le bouton flottant **Mon espace** est volontairement disponible uniquement sur `localhost` ou `127.0.0.1`. Il n’apparaît pas sur le site hébergé.
+Dans PowerShell, à la racine du dossier, lancer `py -m http.server 8000`, puis ouvrir `http://localhost:8000`.
 
-Le tableau de bord permet de modifier le profil, de gérer et réordonner compétences, projets, expériences et formations/certifications, d’importer une photo et un CV PDF, puis de prévisualiser le brouillon. Les modifications sont conservées dans le stockage local du navigateur utilisé pour l’édition.
+Sans configuration Supabase, le portfolio lit `data.json` et l’administration est désactivée. Le bouton **Mon espace** apparaît uniquement lorsque la configuration est complète. Il ouvre un formulaire de connexion ; le tableau de bord n’est montré qu’après authentification du compte autorisé.
 
-### Publier des changements
+## Activer l’espace privé Supabase
 
-Un hébergement statique ne peut pas écrire dans le dépôt GitHub et ne fournit pas de base de données. Le tableau de bord ne prétend donc pas publier directement :
+1. Créer un projet Supabase.
+2. Dans **Authentication → Users**, inviter/créer uniquement ton compte administrateur, puis désactiver les inscriptions publiques. Note l’UUID de ce compte.
+3. Dans `supabase/schema.sql`, remplacer les trois occurrences de `00000000-0000-0000-0000-000000000000` par cet UUID, puis exécuter le script dans **SQL Editor**.
+4. Dans **Project Settings → API**, récupérer l’URL du projet et la clé publique `anon` (ou publishable). Renseigner ces valeurs ainsi que l’UUID dans `assets/js/supabase-config.js`.
+5. Publier le code du site sur GitHub Pages, Netlify ou Vercel. Le premier accès administrateur se fait avec le compte créé à l’étape 2 ; cliquer sur **Publier les modifications** initialise également la ligne de contenu.
 
-1. Dans **Mon espace**, choisir **Exporter pour publier**. Le navigateur télécharge `data.json`.
-2. Remplacer le `data.json` du projet par le fichier exporté.
-3. Vérifier les changements, puis pousser sur GitHub :
+La clé `anon` est publique et peut être incluse dans le site. **Ne jamais mettre une clé `service_role` dans `supabase-config.js` ni dans le dépôt.** La sécurité d’écriture repose sur les politiques RLS du script, qui limitent les changements à l’UUID configuré. La lecture du portfolio est publique, comme son contenu. La session d’administration reste en mémoire et il faut se reconnecter après un rechargement de page.
 
-```powershell
-git status
-git add index.html data.json assets/css/styles.css assets/js/app.js assets/js/portfolio-view.js assets/js/validation.js README.md .gitignore
-git commit -m "Update portfolio content"
-git push
-```
+Les modifications du tableau de bord sont prévisualisées et gardées comme brouillon local. **Publier les modifications** les enregistre dans Supabase et met à jour le site public sans push Git. L’export JSON sert à créer une sauvegarde ; l’import permet de recharger une sauvegarde comme brouillon.
 
-GitHub Pages déploie ensuite la nouvelle version. **Tout est publié** signifie que le site chargé correspond au `data.json` du dépôt ; après des modifications locales, l’état reste **Brouillon non publié** jusqu’au remplacement du fichier et au push.
+Les modifications de code et de configuration du site se publient toujours avec le workflow Git habituel. Les textes saisis sont affichés comme du texte, pas interprétés comme du HTML, et les liens externes acceptés doivent utiliser `https://`.
 
-Les liens saisis dans le tableau de bord doivent utiliser `https://`. Les textes sont affichés comme du texte, pas interprétés comme du HTML.
+## Importer / exporter une sauvegarde
 
-## Importer / exporter
-
-Le tableau de bord sait exporter le jeu de données complet en JSON et importer un fichier JSON existant. Les textes, la photo importée et le CV PDF sont inclus. La photo est limitée à 1 Mo et le PDF à 2 Mo pour rester adaptés au stockage local et au dépôt statique.
+Le tableau de bord exporte et importe le jeu de données complet en JSON. Les textes, la photo et le CV PDF sont inclus. La photo est limitée à 1 Mo et le PDF à 2 Mo.
 
 ## Hébergement
 
@@ -54,7 +51,7 @@ Dans **Settings → Pages**, choisir **Deploy from a branch**, la branche `main`
 
 ### Netlify ou Vercel
 
-Importer le dépôt ou glisser-déposer les fichiers du site. Aucun build command ni dossier de publication spécifique n’est nécessaire.
+Importer le dépôt. Aucun build command ni dossier de publication spécifique n’est nécessaire. Les paramètres Supabase du fichier `supabase-config.js` doivent être présents dans la version déployée.
 
 ## À compléter
 

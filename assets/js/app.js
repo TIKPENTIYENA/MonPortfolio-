@@ -1,5 +1,6 @@
 import { assertPortfolio, safeHttps } from "./validation.js";
 import { renderSite } from "./portfolio-view.js";
+import { SUPABASE_ANON_KEY, SUPABASE_OWNER_ID, SUPABASE_URL } from "./supabase-config.js";
 
     const STORAGE_KEY = "dibe-portfolio-draft-v1";
     const $ = (selector, root = document) => root.querySelector(selector);
@@ -10,9 +11,62 @@ import { renderSite } from "./portfolio-view.js";
       return element;
     };
     const copyData = (value) => JSON.parse(JSON.stringify(value));
-    const isLocalEditor = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const OWNER_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const supabaseConfigStarted = Boolean(SUPABASE_URL || SUPABASE_ANON_KEY || SUPABASE_OWNER_ID);
+    const supabaseConfigComplete = Boolean(
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_ANON_KEY &&
+      OWNER_ID_PATTERN.test(SUPABASE_OWNER_ID)
+    );
     let publishedData;
     let siteData;
+    let supabase;
+    let currentUser;
+    let editorBound = false;
+
+    function showLoadMessage(message) {
+      $("#load-error").textContent = message;
+      $("#load-error").classList.remove("visually-hidden");
+    }
+
+    async function loadStaticData() {
+      const response = await fetch(new URL("data.json", window.location.href), { cache: "no-store" });
+      if (!response.ok) throw new Error(`Chargement des données impossible (HTTP ${response.status}).`);
+      const data = await response.json();
+      assertPortfolio(data);
+      return data;
+    }
+
+    async function loadPublishedData() {
+      const { data, error } = await supabase
+        .from("portfolio_content")
+        .select("content")
+        .eq("id", "main")
+        .maybeSingle();
+      if (error) throw new Error(`Lecture des données en ligne impossible : ${error.message}`);
+      if (!data) return loadStaticData();
+      assertPortfolio(data.content);
+      return data.content;
+    }
+
+    function loadLocalDraft(baseData) {
+      try {
+        const savedDraft = localStorage.getItem(STORAGE_KEY);
+        if (!savedDraft) return copyData(baseData);
+        const parsedDraft = JSON.parse(savedDraft);
+        assertPortfolio(parsedDraft);
+        return parsedDraft;
+      } catch (error) {
+        $("#admin-message").textContent = `Brouillon local ignoré : ${error.message}`;
+        return copyData(baseData);
+      }
+    }
+
+    function setAdminView(isAuthenticated) {
+      $("#admin-auth-panel").hidden = isAuthenticated;
+      $("#admin-shell").hidden = !isAuthenticated;
+      $("#admin-dialog").setAttribute("aria-labelledby", isAuthenticated ? "admin-title" : "admin-auth-title");
+    }
 
     function appendText(parent, tag, className, text) {
       const child = create(tag, className, text || "");
@@ -375,26 +429,96 @@ import { renderSite } from "./portfolio-view.js";
       });
     }
 
-    function bindAdmin() {
+    function initializeAdminEditor() {
+      siteData = loadLocalDraft(publishedData);
+      renderSite(siteData);
+      setAdminView(true);
+      fillProfileForm();
+      for (const collection of Object.keys(fieldSchemas)) updateManager(collection);
+      refreshStatus();
+      if (!editorBound) {
+        bindAdmin();
+        editorBound = true;
+      }
+    }
+
+    async function signInAdmin(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      $("#auth-message").textContent = "";
+      try {
+        const values = new FormData(form);
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: String(values.get("email") || "").trim(),
+          password: String(values.get("password") || "")
+        });
+        if (error) throw error;
+        if (!data.user || data.user.id !== SUPABASE_OWNER_ID) {
+          await supabase.auth.signOut();
+          throw new Error("Ce compte n’est pas autorisé à accéder à cet espace.");
+        }
+        currentUser = data.user;
+        publishedData = copyData(await loadPublishedData());
+        form.reset();
+        initializeAdminEditor();
+        $("#auth-message").textContent = "";
+      } catch (error) {
+        $("#auth-message").textContent = error.message || "Connexion impossible. Vérifiez vos identifiants.";
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
+    async function signOutAdmin() {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        $("#admin-message").textContent = `Déconnexion impossible : ${error.message}`;
+        return;
+      }
+      currentUser = null;
+      siteData = copyData(publishedData);
+      renderSite(siteData);
+      setAdminView(false);
+      if ($("#admin-dialog").open) $("#admin-dialog").close();
+    }
+
+    function bindAdminAccess() {
       $("#admin-launcher").hidden = false;
       $("#admin-launcher").addEventListener("click", () => {
-        fillProfileForm();
-        for (const collection of Object.keys(fieldSchemas)) updateManager(collection);
-        refreshStatus();
+        setAdminView(Boolean(currentUser));
+        if (currentUser) {
+          fillProfileForm();
+          for (const collection of Object.keys(fieldSchemas)) updateManager(collection);
+          refreshStatus();
+        }
         $("#admin-dialog").showModal();
       });
-      $("#close-admin").addEventListener("click", () => $("#admin-dialog").close());
+      $("#admin-login-form").addEventListener("submit", signInAdmin);
+      document.querySelectorAll("[data-close-admin]").forEach((button) => {
+        button.addEventListener("click", () => $("#admin-dialog").close());
+      });
+      $("#signout-admin").addEventListener("click", signOutAdmin);
       $("#admin-dialog").addEventListener("click", (event) => {
         if (event.target === $("#admin-dialog")) $("#admin-dialog").close();
       });
-      document.querySelectorAll(".admin-tab").forEach((button) => {
-        button.addEventListener("click", () => activateTab(button.dataset.tab));
+      supabase.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT") {
+          window.setTimeout(() => {
+            currentUser = null;
+            siteData = copyData(publishedData);
+            renderSite(siteData);
+            setAdminView(false);
+            if ($("#admin-dialog").open) $("#admin-dialog").close();
+          }, 0);
+        } else if (event === "SIGNED_IN" && session?.user.id !== SUPABASE_OWNER_ID) {
+          window.setTimeout(() => signOutAdmin(), 0);
+        }
       });
-      document.querySelectorAll("[data-add]").forEach((button) => {
-        button.addEventListener("click", () => openRecordEditor(button.dataset.add));
-      });
-      bindProfileForm();
-      bindUploads();
+    }
+
+    function bindPublicActions() {
       $("#download-cv").addEventListener("click", () => {
         if (siteData.profile.cvDataUrl) {
           const link = create("a");
@@ -405,6 +529,41 @@ import { renderSite } from "./portfolio-view.js";
           window.print();
         }
       });
+    }
+
+    async function publishDraft() {
+      const button = $("#publish-data");
+      button.disabled = true;
+      try {
+        if (!supabase || !currentUser || currentUser.id !== SUPABASE_OWNER_ID) {
+          throw new Error("Connectez-vous avec le compte administrateur autorisé avant de publier.");
+        }
+        assertPortfolio(siteData);
+        const { error } = await supabase.from("portfolio_content").upsert({
+          id: "main",
+          owner_id: currentUser.id,
+          content: siteData,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "id" });
+        if (error) throw new Error(`Publication impossible : ${error.message}`);
+        publishedData = copyData(siteData);
+        let cleanupWarning = "";
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          cleanupWarning = `Le site est publié, mais le brouillon local n’a pas pu être effacé : ${error.message}`;
+        }
+        refreshStatus(cleanupWarning || "Publication réussie. Le site public est à jour.");
+        $("#admin-message").textContent = cleanupWarning || "Les modifications sont maintenant visibles sur le portfolio public.";
+      } catch (error) {
+        $("#admin-message").textContent = error.message || "La publication a échoué.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function bindAdmin() {
+      $("#publish-data").addEventListener("click", publishDraft);
       $("#export-data").addEventListener("click", () => {
         try {
           assertPortfolio(siteData);
@@ -415,12 +574,19 @@ import { renderSite } from "./portfolio-view.js";
           link.download = "data.json";
           link.click();
           URL.revokeObjectURL(url);
-          refreshStatus("Export prêt : remplacez data.json et poussez sur GitHub.");
-          $("#admin-message").textContent = "JSON exporté. Il reste à remplacer le fichier du projet et à faire le push.";
+          $("#admin-message").textContent = "Copie JSON téléchargée.";
         } catch (error) {
           $("#admin-message").textContent = error.message;
         }
       });
+      document.querySelectorAll(".admin-tab").forEach((button) => {
+        button.addEventListener("click", () => activateTab(button.dataset.tab));
+      });
+      document.querySelectorAll("[data-add]").forEach((button) => {
+        button.addEventListener("click", () => openRecordEditor(button.dataset.add));
+      });
+      bindProfileForm();
+      bindUploads();
       $("#import-data-button").addEventListener("click", () => $("#import-data").click());
       $("#import-data").addEventListener("change", async (event) => {
         const file = event.target.files[0];
@@ -441,7 +607,7 @@ import { renderSite } from "./portfolio-view.js";
         }
       });
       $("#discard-draft").addEventListener("click", () => {
-        if (!window.confirm("Annuler toutes les modifications locales et recharger les données du dépôt ?")) return;
+        if (!window.confirm("Annuler toutes les modifications locales et recharger les dernières données publiées ?")) return;
         siteData = copyData(publishedData);
         localStorage.removeItem(STORAGE_KEY);
         fillProfileForm();
@@ -452,31 +618,53 @@ import { renderSite } from "./portfolio-view.js";
     }
 
     async function init() {
+      bindPublicActions();
+      setAdminView(false);
       try {
-        const response = await fetch(new URL("data.json", window.location.href), { cache: "no-store" });
-        if (!response.ok) throw new Error(`Chargement des données impossible (HTTP ${response.status}).`);
-        publishedData = await response.json();
-        assertPortfolio(publishedData);
-        siteData = copyData(publishedData);
-        let draftError = "";
-        try {
-          const savedDraft = localStorage.getItem(STORAGE_KEY);
-          if (savedDraft) {
-            const parsedDraft = JSON.parse(savedDraft);
-            assertPortfolio(parsedDraft);
-            siteData = parsedDraft;
+        if (supabaseConfigStarted && !supabaseConfigComplete) {
+          publishedData = await loadStaticData();
+          siteData = copyData(publishedData);
+          renderSite(siteData);
+          showLoadMessage("Configuration Supabase incomplète : l’espace privé reste désactivé et les données de data.json sont affichées.");
+          return;
+        }
+
+        if (supabaseConfigComplete) {
+          const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+          supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false }
+          });
+          const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+          if (sessionError) throw new Error(`Lecture de la session impossible : ${sessionError.message}`);
+          const session = sessionData.session;
+          if (session && session.user.id === SUPABASE_OWNER_ID) {
+            currentUser = session.user;
+          } else if (session) {
+            await supabase.auth.signOut();
           }
-        } catch (error) {
-          draftError = `Brouillon local ignoré : ${error.message}`;
+          publishedData = copyData(await loadPublishedData());
+          siteData = copyData(publishedData);
+          renderSite(siteData);
+          bindAdminAccess();
+          if (currentUser) initializeAdminEditor();
+          return;
         }
+
+        publishedData = await loadStaticData();
+        siteData = copyData(publishedData);
         renderSite(siteData);
-        if (isLocalEditor) {
-          bindAdmin();
-          if (draftError) $("#admin-message").textContent = draftError;
-        }
       } catch (error) {
-        $("#load-error").textContent = `Le portfolio n’a pas pu charger data.json : ${error.message}`;
-        $("#load-error").classList.remove("visually-hidden");
+        supabase = null;
+        currentUser = null;
+        $("#admin-launcher").hidden = true;
+        try {
+          publishedData = await loadStaticData();
+          siteData = copyData(publishedData);
+          renderSite(siteData);
+          showLoadMessage(`Les données en ligne ne sont pas disponibles ; une version locale est affichée et l’espace privé est désactivé. Détail : ${error.message}`);
+        } catch (staticError) {
+          showLoadMessage(`Le portfolio n’a pas pu charger ses données : ${staticError.message}`);
+        }
       }
     }
 

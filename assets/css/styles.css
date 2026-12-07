@@ -247,8 +247,10 @@
     dialog::backdrop { background: rgba(46, 33, 40, .52); }
     .admin-shell { padding: clamp(16px, 3vw, 28px); }
     .admin-header { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line-strong); }
+    .admin-header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .admin-header h2 { font-size: 32px; }
     .admin-header p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .admin-login-form { display: grid; gap: 14px; max-width: 430px; margin-top: 20px; }
     .admin-status { display: inline-block; margin: 16px 0; padding: 5px 8px; border: 1px solid var(--line-strong); color: var(--muted); font-size: 11px; }
     .admin-status.is-draft { border-color: var(--accent); color: var(--accent); }
     .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 17px; }

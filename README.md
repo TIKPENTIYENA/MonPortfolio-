@@ -4,7 +4,9 @@ Site statique en français, sans framework ni dépendances :
 
 - `index.html` : structure et métadonnées ;
 - `assets/css/styles.css` : présentation ;
-- `assets/js/app.js` : affichage et tableau de bord local ;
+- `assets/js/app.js` : initialisation et tableau de bord local ;
+- `assets/js/portfolio-view.js` : rendu des sections du portfolio ;
+- `assets/js/validation.js` : validation du JSON et des liens ;
 - `data.json` : données du portfolio.
 
 Les fichiers de présentation, de logique et de contenu restent séparés pour faciliter l’évolution du site.
@@ -31,7 +33,7 @@ Un hébergement statique ne peut pas écrire dans le dépôt GitHub et ne fourni
 
 ```powershell
 git status
-git add index.html data.json assets/css/styles.css assets/js/app.js README.md .gitignore
+git add index.html data.json assets/css/styles.css assets/js/app.js assets/js/portfolio-view.js assets/js/validation.js README.md .gitignore
 git commit -m "Update portfolio content"
 git push
 ```

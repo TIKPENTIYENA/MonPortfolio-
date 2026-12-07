@@ -1,49 +1,72 @@
 # Portfolio — Dibé TIKPENTIYENA
 
-Portfolio one-page statique en français, sans framework ni dépendance à installer. Les contenus éditables sont regroupés dans `data.js` ; le HTML, le style et les interactions sont dans `index.html`, `styles.css` et `app.js`.
+Site statique en français, sans framework ni dépendances :
 
-## Prévisualiser
+- `index.html` : structure et métadonnées ;
+- `assets/css/styles.css` : présentation ;
+- `assets/js/app.js` : affichage et tableau de bord local ;
+- `data.json` : données du portfolio.
 
-Ouvrir `index.html` dans un navigateur moderne. Pour une prévisualisation locale avec un serveur HTTP, lancer par exemple `py -m http.server 8000` dans ce dossier, puis ouvrir `http://localhost:8000`.
+Les fichiers de présentation, de logique et de contenu restent séparés pour faciliter l’évolution du site.
 
-## Hébergement gratuit
+## Prévisualisation et espace admin
+
+Dans PowerShell, à la racine du dossier :
+
+```powershell
+py -m http.server 8000
+```
+
+Ouvrir ensuite `http://localhost:8000`. Le bouton flottant **Mon espace** est volontairement disponible uniquement sur `localhost` ou `127.0.0.1`. Il n’apparaît pas sur le site hébergé.
+
+Le tableau de bord permet de modifier le profil, de gérer et réordonner compétences, projets, expériences et formations/certifications, d’importer une photo et un CV PDF, puis de prévisualiser le brouillon. Les modifications sont conservées dans le stockage local du navigateur utilisé pour l’édition.
+
+### Publier des changements
+
+Un hébergement statique ne peut pas écrire dans le dépôt GitHub et ne fournit pas de base de données. Le tableau de bord ne prétend donc pas publier directement :
+
+1. Dans **Mon espace**, choisir **Exporter pour publier**. Le navigateur télécharge `data.json`.
+2. Remplacer le `data.json` du projet par le fichier exporté.
+3. Vérifier les changements, puis pousser sur GitHub :
+
+```powershell
+git status
+git add index.html data.json assets/css/styles.css assets/js/app.js README.md .gitignore
+git commit -m "Update portfolio content"
+git push
+```
+
+GitHub Pages déploie ensuite la nouvelle version. **Tout est publié** signifie que le site chargé correspond au `data.json` du dépôt ; après des modifications locales, l’état reste **Brouillon non publié** jusqu’au remplacement du fichier et au push.
+
+Les liens saisis dans le tableau de bord doivent utiliser `https://`. Les textes sont affichés comme du texte, pas interprétés comme du HTML.
+
+## Importer / exporter
+
+Le tableau de bord sait exporter le jeu de données complet en JSON et importer un fichier JSON existant. Les textes, la photo importée et le CV PDF sont inclus. La photo est limitée à 1 Mo et le PDF à 2 Mo pour rester adaptés au stockage local et au dépôt statique.
+
+## Hébergement
 
 ### GitHub Pages
 
-1. Créer un dépôt GitHub et y déposer les fichiers du portfolio.
-2. Dans **Settings → Pages**, sélectionner **Deploy from a branch**, choisir la branche `main` et le dossier `/ (root)`, puis enregistrer.
-3. Attendre la publication ; GitHub affiche l’URL du site dans la page Pages.
+Dans **Settings → Pages**, choisir **Deploy from a branch**, la branche `main` et le dossier `/ (root)`. Enregistrer ; GitHub indiquera l’URL publiée.
 
-### Netlify
+### Netlify ou Vercel
 
-1. Se connecter à Netlify et choisir **Add new site → Deploy manually**.
-2. Glisser-déposer le dossier du site, ou connecter le dépôt GitHub.
-3. Aucun build command ni dossier de publication spécifique n’est nécessaire.
+Importer le dépôt ou glisser-déposer les fichiers du site. Aucun build command ni dossier de publication spécifique n’est nécessaire.
 
-### Vercel
+## À compléter
 
-1. Importer le dépôt depuis GitHub dans Vercel.
-2. Choisir le preset **Other** et laisser la commande de build vide.
-3. Déployer le projet à la racine.
+- Ajouter la photo, le CV PDF et de vraies captures d’écran des projets.
+- Ajouter les liens GitHub/LinkedIn, le dépôt ou la démo du projet de recommandation et les liens des projets scolaires/restaurant.
+- Ajouter une mesure réelle avant/après des performances observées pendant le stage.
+- Ajouter le lien de vérification de l’attestation IBM Data Science.
+- Préciser le fournisseur cloud, l’objectif de certification, les stacks et résultats encore manquants.
 
-## Personnalisation avant publication
+## Conseils pour les README de projets data
 
-- Dans `data.js`, remplacer les URLs vides de GitHub et LinkedIn et ajouter les dépôts/démos quand ils seront disponibles.
-- Ajouter les captures d’écran et les compléter dans les illustrations des cartes si souhaité.
-- Mesurer le temps de réponse de l’application du stage avant/après et remplacer le texte « à mesurer » par le résultat vérifié.
-- Ajouter l’URL vérifiable de l’attestation IBM Data Science.
-- Préciser le fournisseur cloud choisi, les technologies et les liens des projets d’emploi du temps et de restaurant.
-- Ajouter un PDF de CV si souhaité ; le bouton actuel ouvre la boîte d’impression du navigateur pour imprimer ou enregistrer une version CV en PDF.
-- Choisir et renseigner l’objectif de certification. Le numéro de téléphone et l’adresse physique ne sont pas inclus.
-
-## Décrire un projet data dans son README
-
-Une structure simple et convaincante :
-
-1. **Contexte et problème** — qui rencontre quelle difficulté, et pourquoi cela compte.
-2. **Solution et contribution personnelle** — décisions prises, tâches réalisées, limites éventuelles.
-3. **Architecture** — schéma du flux (source → ingestion → stockage → transformation → consommation), services et choix techniques.
-4. **Données et qualité** — source/licence, volume, contrôles, tests, gestion des erreurs et de la confidentialité.
-5. **Exécution reproductible** — prérequis, variables d’environnement sans secrets, installation et commandes exactes.
-6. **Résultats mesurés** — métriques, méthode de mesure, référence de comparaison et compromis ; ne pas inventer de chiffres.
-7. **Captures, démo et prochaines étapes** — éléments visuels utiles, limites connues et travaux encore en cours.
+1. Décrire le problème, les utilisateurs concernés et le contexte.
+2. Expliquer votre rôle, vos décisions et les limites du projet.
+3. Ajouter un schéma lisible : source → ingestion → stockage → transformation → usage.
+4. Documenter les sources/licences, la qualité, les tests et la gestion des erreurs.
+5. Donner des commandes reproductibles, sans secrets dans le dépôt.
+6. Mesurer les résultats avec une méthode et une comparaison explicites ; ne pas inventer de chiffres.

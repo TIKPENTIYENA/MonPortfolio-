@@ -1,0 +1,218 @@
+{
+  "profile": {
+    "name": "Dibé TIKPENTIYENA",
+    "title": "Data Engineer junior | Python · SQL · Cloud · IA",
+    "headline": "Développeuse back-end qui se spécialise dans les pipelines de données fiables et la préparation de données pour l’IA.",
+    "bio": "Diplômée en Architecture des Logiciels (ESGIS, 2022–2025), actuellement en Mastère 1 Expert en Ingénierie Informatique. J’ai une base solide en développement back-end (Python/Django, PHP/Symfony, PostgreSQL, API REST) et je me spécialise en ingénierie des données : pipelines ETL/ELT, orchestration, qualité des données, cloud et IA. Curieuse et rigoureuse, j’aime apprendre en construisant.",
+    "location": "Île-de-France (Bonnières-sur-Seine)",
+    "search": "Alternance ou premier poste en Data Engineering / Data & IA",
+    "email": "dibetikpentiyena@gmail.com",
+    "github": "",
+    "linkedin": "",
+    "languages": [
+      "Français (langue maternelle)",
+      "Anglais (niveau professionnel)"
+    ],
+    "interests": [
+      "Nouvelles technologies",
+      "Lecture",
+      "Art",
+      "Découverte"
+    ],
+    "photoDataUrl": "",
+    "cvDataUrl": ""
+  },
+  "skills": [
+    { "name": "Python (Django)", "category": "Back-end & données", "level": "solid" },
+    { "name": "SQL · PostgreSQL · MySQL", "category": "Back-end & données", "level": "solid" },
+    { "name": "PHP · Laravel · Symfony 6", "category": "Back-end & données", "level": "solid" },
+    { "name": "Doctrine ORM", "category": "Back-end & données", "level": "solid" },
+    { "name": "API REST", "category": "Back-end & données", "level": "solid" },
+    { "name": "Git · GitHub", "category": "Back-end & données", "level": "solid" },
+    { "name": "React.js · JavaScript", "category": "Web & visualisation", "level": "solid" },
+    { "name": "HTML · CSS · Bootstrap", "category": "Web & visualisation", "level": "solid" },
+    { "name": "WordPress", "category": "Web & visualisation", "level": "solid" },
+    { "name": "Google Maps API · Leaflet", "category": "Web & visualisation", "level": "solid" },
+    { "name": "Jupyter · Google Colab", "category": "Web & visualisation", "level": "solid" },
+    { "name": "pandas · PySpark", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Apache Airflow · dbt", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Docker · GitHub Actions (CI/CD)", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "AWS ou GCP (à préciser)", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "BigQuery · Snowflake", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Great Expectations", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "scikit-learn · pgvector · RAG/LLM", "category": "Data engineering & IA", "level": "learning" }
+  ],
+  "projects": [
+    {
+      "title": "Recommandation de centres de santé",
+      "category": "Data",
+      "status": "complete",
+      "featured": true,
+      "secondary": false,
+      "context": "Recommander des centres de santé selon la géolocalisation et les besoins médicaux.",
+      "role": "Modélisation de la base PostgreSQL, conception de l’API REST et développement de l’algorithme de recommandation.",
+      "stack": ["Python", "Django", "PostgreSQL", "React.js", "Leaflet"],
+      "result": "Projet de recommandation géolocalisée. Résultats d’usage et mesures d’impact à documenter.",
+      "links": [],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "ANADEB — optimisation d’une application métier",
+      "category": "Back-end",
+      "status": "complete",
+      "featured": false,
+      "secondary": false,
+      "context": "Application web métier nécessitant une attention particulière aux performances et à l’accès aux données.",
+      "role": "Contribution à l’optimisation de l’application : analyse des requêtes SQL et du cache.",
+      "stack": ["Symfony 6", "Doctrine ORM", "SQL", "Cache"],
+      "result": "Gains de performance à quantifier avec une mesure avant/après.",
+      "links": [
+        { "label": "Site", "url": "https://anadeb.tg/" }
+      ],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Zonta Lomé Millennium",
+      "category": "Web",
+      "status": "complete",
+      "featured": false,
+      "secondary": true,
+      "context": "Site institutionnel complet pour présenter une organisation et ses actions.",
+      "role": "Conception et réalisation du site.",
+      "stack": ["WordPress"],
+      "result": "Site institutionnel livré.",
+      "links": [
+        { "label": "Site", "url": "https://zontalomemillenium.tg/" }
+      ],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "SolagnonMag",
+      "category": "Web",
+      "status": "complete",
+      "featured": false,
+      "secondary": true,
+      "context": "Web magazine pour publier et consulter des contenus éditoriaux.",
+      "role": "Conception et réalisation du site.",
+      "stack": ["WordPress"],
+      "result": "Web magazine livré.",
+      "links": [
+        { "label": "Site", "url": "https://solagnonmag.tg/" }
+      ],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Emploi du temps scolaire",
+      "category": "Web",
+      "status": "complete",
+      "featured": false,
+      "secondary": true,
+      "context": "Faciliter la consultation d’un emploi du temps scolaire.",
+      "role": "Projet à documenter : préciser les fonctionnalités réalisées et ma contribution.",
+      "stack": ["Technologies à préciser"],
+      "result": "Résultat à préciser.",
+      "links": [],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Site web de restaurant",
+      "category": "Web",
+      "status": "complete",
+      "featured": false,
+      "secondary": true,
+      "context": "Présenter un restaurant et ses informations en ligne.",
+      "role": "Projet à documenter : préciser les fonctionnalités réalisées et ma contribution.",
+      "stack": ["Technologies à préciser"],
+      "result": "Résultat à préciser.",
+      "links": [],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Pipeline ELT de bout en bout",
+      "category": "Data",
+      "status": "in-progress",
+      "featured": false,
+      "secondary": false,
+      "context": "Construire un flux depuis une API ouverte jusqu’à un tableau de bord.",
+      "role": "Feuille de route : ingestion, orchestration Airflow, stockage PostgreSQL ou BigQuery, transformations et tests qualité dbt.",
+      "stack": ["Airflow", "PostgreSQL / BigQuery", "dbt", "Docker", "GitHub Actions"],
+      "result": "En cours. Non présenté comme terminé.",
+      "links": [],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Batch à grande échelle",
+      "category": "Data",
+      "status": "in-progress",
+      "featured": false,
+      "secondary": false,
+      "context": "Comparer le traitement d’un jeu de données avec PySpark et pandas.",
+      "role": "Mesurer et documenter les performances sur un même jeu de données.",
+      "stack": ["PySpark", "pandas", "Python"],
+      "result": "En cours. Mesures à réaliser.",
+      "links": [],
+      "screenshotUrl": ""
+    },
+    {
+      "title": "Données pour l’IA et recherche sémantique",
+      "category": "Data",
+      "status": "in-progress",
+      "featured": false,
+      "secondary": false,
+      "context": "Explorer une chaîne RAG à partir de documents.",
+      "role": "Feuille de route : ingestion, embeddings et recherche sémantique avec PostgreSQL et pgvector.",
+      "stack": ["Python", "PostgreSQL", "pgvector", "RAG"],
+      "result": "En cours. Non présenté comme terminé.",
+      "links": [],
+      "screenshotUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Stagiaire en développement web back-end",
+      "company": "Café Informatique (Netmaster)",
+      "location": "Lomé, Togo",
+      "period": "Janvier – Juin 2026",
+      "highlights": [
+        "Diagnostic et optimisation d’une application Symfony 6 en production : analyse des requêtes SQL, du cache et de l’architecture.",
+        "Refonte de modules front/back sur une application métier complexe avec Doctrine ORM.",
+        "Livraison de deux sites WordPress complets pour des clients réels."
+      ],
+      "metric": "Temps de réponse avant/après à mesurer et à ajouter."
+    }
+  ],
+  "education": [
+    {
+      "type": "education",
+      "status": "in-progress",
+      "title": "Mastère 1 Expert en Ingénierie Informatique",
+      "organization": "En cours",
+      "period": "En cours",
+      "verification": ""
+    },
+    {
+      "type": "education",
+      "status": "obtained",
+      "title": "Licence en Architecture des Logiciels",
+      "organization": "ESGIS",
+      "period": "2022–2025",
+      "verification": ""
+    },
+    {
+      "type": "certification",
+      "status": "obtained",
+      "title": "IBM Data Science",
+      "organization": "IBM",
+      "period": "Attestation",
+      "verification": ""
+    },
+    {
+      "type": "certification",
+      "status": "objective",
+      "title": "Certification cloud / data",
+      "organization": "AWS Cloud Practitioner, GCP, Databricks ou dbt Fundamentals — choix à préciser",
+      "period": "Objectif",
+      "verification": ""
+    }
+  ]
+}

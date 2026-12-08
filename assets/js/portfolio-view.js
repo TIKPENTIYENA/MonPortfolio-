@@ -36,15 +36,8 @@ function renderProfile(data) {
   setVisibleText("#hero-name", profile.name);
   setVisibleText("#hero-title", profile.title);
   setVisibleText("#hero-headline", profile.headline);
-  setVisibleText("#profile-search", profile.search);
-  setVisibleText("#profile-location", profile.location);
-  setVisibleText("#profile-availability", profile.search);
-  setVisibleText("#fact-location", profile.location);
-  setVisibleText("#fact-search", profile.search);
   setVisibleText("#profile-bio", profile.bio);
   setVisibleText("#profile-bio-lead", profile.bio.split(/[.!?]\s/)[0] + ".");
-  setVisibleText("#profile-languages", (profile.languages || []).join(", "));
-  setVisibleText("#profile-interests", (profile.interests || []).join(", "));
   setVisibleText("#contact-email", profile.email);
   const photo = $("#profile-photo");
   const portrait = $("#profile-photo-frame");

@@ -518,19 +518,6 @@ import { SUPABASE_ANON_KEY, SUPABASE_OWNER_ID, SUPABASE_URL } from "./supabase-c
       });
     }
 
-    function bindPublicActions() {
-      $("#download-cv").addEventListener("click", () => {
-        if (siteData.profile.cvDataUrl) {
-          const link = create("a");
-          link.href = siteData.profile.cvDataUrl;
-          link.download = "Dibe-Tikpentiyena-CV.pdf";
-          link.click();
-        } else {
-          window.print();
-        }
-      });
-    }
-
     async function publishDraft() {
       const button = $("#publish-data");
       button.disabled = true;
@@ -618,7 +605,6 @@ import { SUPABASE_ANON_KEY, SUPABASE_OWNER_ID, SUPABASE_URL } from "./supabase-c
     }
 
     async function init() {
-      bindPublicActions();
       setAdminView(false);
       try {
         if (supabaseConfigStarted && !supabaseConfigComplete) {

@@ -65,8 +65,6 @@ function renderProfile(data) {
     const link = url && makeExternalLink(label, url);
     if (link) links.append(link);
   }
-  const cvButton = $("#download-cv");
-  cvButton.textContent = profile.cvDataUrl ? "Télécharger mon CV" : "Imprimer / enregistrer en PDF";
 }
 
 function renderSkills(data) {

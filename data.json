@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Dibé TIKPENTIYENA",
-    "title": "Data Engineer junior | Python · SQL · Cloud · IA",
+    "title": "Data Engineer junior | Python, SQL, Cloud et IA",
     "headline": "Développeuse back-end qui se spécialise dans les pipelines de données fiables et la préparation de données pour l’IA.",
-    "bio": "Diplômée en Architecture des Logiciels (ESGIS, 2022–2025), actuellement en Mastère 1 Expert en Ingénierie Informatique. J’ai une base solide en développement back-end (Python/Django, PHP/Symfony, PostgreSQL, API REST) et je me spécialise en ingénierie des données : pipelines ETL/ELT, orchestration, qualité des données, cloud et IA. Curieuse et rigoureuse, j’aime apprendre en construisant.",
+    "bio": "Diplômée en Architecture des Logiciels (ESGIS, 2022 à 2025), actuellement en Mastère 1 Expert en Ingénierie Informatique. J’ai une base solide en développement back-end (Python/Django, PHP/Symfony, PostgreSQL, API REST) et je me spécialise en ingénierie des données : pipelines ETL/ELT, orchestration, qualité des données, cloud et IA. Curieuse et rigoureuse, j’aime apprendre en construisant.",
     "location": "Île-de-France (Bonnières-sur-Seine)",
     "search": "Alternance ou premier poste en Data Engineering / Data & IA",
     "email": "dibetikpentiyena@gmail.com",
@@ -24,23 +24,23 @@
   },
   "skills": [
     { "name": "Python (Django)", "category": "Back-end & données", "level": "solid" },
-    { "name": "SQL · PostgreSQL · MySQL", "category": "Back-end & données", "level": "solid" },
-    { "name": "PHP · Laravel · Symfony 6", "category": "Back-end & données", "level": "solid" },
+    { "name": "SQL, PostgreSQL, MySQL", "category": "Back-end & données", "level": "solid" },
+    { "name": "PHP, Laravel, Symfony 6", "category": "Back-end & données", "level": "solid" },
     { "name": "Doctrine ORM", "category": "Back-end & données", "level": "solid" },
     { "name": "API REST", "category": "Back-end & données", "level": "solid" },
-    { "name": "Git · GitHub", "category": "Back-end & données", "level": "solid" },
-    { "name": "React.js · JavaScript", "category": "Web & visualisation", "level": "solid" },
-    { "name": "HTML · CSS · Bootstrap", "category": "Web & visualisation", "level": "solid" },
+    { "name": "Git, GitHub", "category": "Back-end & données", "level": "solid" },
+    { "name": "React.js, JavaScript", "category": "Web & visualisation", "level": "solid" },
+    { "name": "HTML, CSS, Bootstrap", "category": "Web & visualisation", "level": "solid" },
     { "name": "WordPress", "category": "Web & visualisation", "level": "solid" },
-    { "name": "Google Maps API · Leaflet", "category": "Web & visualisation", "level": "solid" },
-    { "name": "Jupyter · Google Colab", "category": "Web & visualisation", "level": "solid" },
-    { "name": "pandas · PySpark", "category": "Data engineering & IA", "level": "learning" },
-    { "name": "Apache Airflow · dbt", "category": "Data engineering & IA", "level": "learning" },
-    { "name": "Docker · GitHub Actions (CI/CD)", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Google Maps API, Leaflet", "category": "Web & visualisation", "level": "solid" },
+    { "name": "Jupyter, Google Colab", "category": "Web & visualisation", "level": "solid" },
+    { "name": "pandas, PySpark", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Apache Airflow, dbt", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "Docker, GitHub Actions (CI/CD)", "category": "Data engineering & IA", "level": "learning" },
     { "name": "AWS ou GCP (à préciser)", "category": "Data engineering & IA", "level": "learning" },
-    { "name": "BigQuery · Snowflake", "category": "Data engineering & IA", "level": "learning" },
+    { "name": "BigQuery, Snowflake", "category": "Data engineering & IA", "level": "learning" },
     { "name": "Great Expectations", "category": "Data engineering & IA", "level": "learning" },
-    { "name": "scikit-learn · pgvector · RAG/LLM", "category": "Data engineering & IA", "level": "learning" }
+    { "name": "scikit-learn, pgvector, RAG/LLM", "category": "Data engineering & IA", "level": "learning" }
   ],
   "projects": [
     {
@@ -57,7 +57,7 @@
       "screenshotUrl": ""
     },
     {
-      "title": "ANADEB — optimisation d’une application métier",
+      "title": "ANADEB : optimisation d’une application métier",
       "category": "Back-end",
       "status": "complete",
       "featured": false,
@@ -172,7 +172,7 @@
       "role": "Stagiaire en développement web back-end",
       "company": "Café Informatique (Netmaster)",
       "location": "Lomé, Togo",
-      "period": "Janvier – Juin 2026",
+      "period": "Janvier à Juin 2026",
       "highlights": [
         "Diagnostic et optimisation d’une application Symfony 6 en production : analyse des requêtes SQL, du cache et de l’architecture.",
         "Refonte de modules front/back sur une application métier complexe avec Doctrine ORM.",
@@ -195,7 +195,7 @@
       "status": "obtained",
       "title": "Licence en Architecture des Logiciels",
       "organization": "ESGIS",
-      "period": "2022–2025",
+      "period": "2022 à 2025",
       "verification": ""
     },
     {
@@ -210,7 +210,7 @@
       "type": "certification",
       "status": "objective",
       "title": "Certification cloud / data",
-      "organization": "AWS Cloud Practitioner, GCP, Databricks ou dbt Fundamentals — choix à préciser",
+      "organization": "AWS Cloud Practitioner, GCP, Databricks ou dbt Fundamentals (choix à préciser)",
       "period": "Objectif",
       "verification": ""
     }

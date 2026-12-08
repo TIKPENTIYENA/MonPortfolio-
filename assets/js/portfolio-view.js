@@ -30,7 +30,7 @@ function setVisibleText(selector, value) {
 
 function renderProfile(data) {
   const profile = data.profile;
-  document.title = `${profile.name} — ${profile.title.split("|")[0].trim()}`;
+  document.title = `${profile.name} | ${profile.title.split("|")[0].trim()}`;
   $('meta[name="description"]').content = `${profile.name}, ${profile.title}. ${profile.headline}`;
   setVisibleText("#wordmark", profile.name);
   setVisibleText("#hero-name", profile.name);
@@ -43,20 +43,21 @@ function renderProfile(data) {
   setVisibleText("#fact-search", profile.search);
   setVisibleText("#profile-bio", profile.bio);
   setVisibleText("#profile-bio-lead", profile.bio.split(/[.!?]\s/)[0] + ".");
-  setVisibleText("#profile-languages", (profile.languages || []).join(" · "));
-  setVisibleText("#profile-interests", (profile.interests || []).join(" · "));
-  setVisibleText("#interests-summary", `Centres d’intérêt : ${(profile.interests || []).join(", ")}.`);
+  setVisibleText("#profile-languages", (profile.languages || []).join(", "));
+  setVisibleText("#profile-interests", (profile.interests || []).join(", "));
   setVisibleText("#contact-email", profile.email);
   const photo = $("#profile-photo");
-  const placeholder = $("#photo-placeholder");
+  const portrait = photo.closest(".portrait-frame");
   if (profile.photoDataUrl) {
     photo.src = profile.photoDataUrl;
     photo.hidden = false;
-    placeholder.hidden = true;
+    portrait.hidden = false;
+    $(".hero-layout").classList.remove("no-portrait");
   } else {
     photo.removeAttribute("src");
     photo.hidden = true;
-    placeholder.hidden = false;
+    portrait.hidden = true;
+    $(".hero-layout").classList.add("no-portrait");
   }
   const links = $("#contact-links");
   links.replaceChildren();
@@ -81,7 +82,7 @@ function renderSkills(data) {
       if (!names.length) continue;
       const line = create("p", `skill-level ${className}`);
       appendText(line, "strong", "", label);
-      line.append(document.createTextNode(names.join(" · ")));
+      line.append(document.createTextNode(names.join(", ")));
       levels.append(line);
     }
     group.append(levels);
@@ -119,15 +120,14 @@ function renderProjects(data) {
   const items = data.projects.filter((project) => project.status === "complete" && (filterCategory === "Tous" || project.category === filterCategory));
   for (const project of items) {
     const article = create("article", `project${project.featured ? " project-featured" : ""}${project.secondary ? " project-secondary" : ""}`);
-    const preview = create("div", "project-preview");
+    let preview;
     if (project.screenshotUrl && safeHttps(project.screenshotUrl)) {
+      preview = create("div", "project-preview");
       const image = create("img");
       image.src = project.screenshotUrl;
       image.alt = `Capture d’écran du projet ${project.title}`;
       image.loading = "lazy";
       preview.append(image);
-    } else {
-      appendText(preview, "p", "project-preview-placeholder", "Capture réelle à ajouter");
     }
     const body = create("div", "project-content");
     const meta = create("div", "project-meta");
@@ -151,9 +151,12 @@ function renderProjects(data) {
       const link = makeExternalLink(item.label || "Voir le projet", item.url);
       if (link) links.append(link);
     }
-    if (!links.childElementCount) appendText(links, "span", "link-missing", "Lien à ajouter");
-    body.append(links);
-    article.append(preview, body);
+    if (links.childElementCount) body.append(links);
+    if (preview) article.append(preview, body);
+    else {
+      article.classList.add("project-no-preview");
+      article.append(body);
+    }
     root.append(article);
   }
   renderProjectFilters(data);
@@ -183,7 +186,7 @@ function renderExperience(data) {
     appendText(article, "p", "timeline-date", item.period);
     const body = create("div");
     appendText(body, "h3", "timeline-role", item.role);
-    appendText(body, "p", "timeline-company", `${item.company} · ${item.location}`);
+    appendText(body, "p", "timeline-company", `${item.company}, ${item.location}`);
     const list = create("ul");
     for (const point of item.highlights || []) appendText(list, "li", "", point);
     body.append(list);

@@ -205,12 +205,12 @@ import { SUPABASE_ANON_KEY, SUPABASE_OWNER_ID, SUPABASE_URL } from "./supabase-c
         const title = item.title || item.name || item.role || "(Sans titre)";
         appendText(summary, "span", "admin-record-title", title);
         const detail = collection === "projects"
-          ? `${item.category} · ${item.status === "in-progress" ? "En cours" : "Terminé"}`
+          ? `${item.category}, ${item.status === "in-progress" ? "En cours" : "Terminé"}`
           : collection === "skills"
-            ? `${item.category} · ${item.level === "solid" ? "Maîtrisé" : "En progression"}`
+            ? `${item.category}, ${item.level === "solid" ? "Maîtrisé" : "En progression"}`
             : collection === "education"
-              ? `${item.type === "certification" ? "Certification" : "Formation"} · ${item.status}`
-              : `${item.company} · ${item.period}`;
+              ? `${item.type === "certification" ? "Certification" : "Formation"}, ${item.status}`
+              : `${item.company}, ${item.period}`;
         appendText(summary, "span", "admin-record-subtitle", detail);
         const actions = create("div", "admin-record-actions");
         const edit = create("button", "admin-small-button", "Modifier");

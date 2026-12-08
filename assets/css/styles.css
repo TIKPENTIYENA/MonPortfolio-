@@ -96,7 +96,7 @@
       font-size: 15px;
       font-weight: 650;
       text-decoration: none;
-      transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
     .button:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: white; }
     .button-primary { background: var(--accent); color: white; }
@@ -107,6 +107,7 @@
     .portrait-frame { width: 100%; max-width: 310px; justify-self: end; margin: 0; }
     .portrait-frame.is-empty { aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); background: var(--surface-rose); }
     .portrait-image { display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); object-fit: cover; }
+    .portrait-frame { transition: transform .28s ease, box-shadow .28s ease, background-color .28s ease, border-color .28s ease; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 33px; color: var(--muted); font-size: 14px; }
 
     .section { padding: clamp(68px, 9vw, 112px) 0; border-bottom: 1px solid var(--line); }
@@ -152,7 +153,7 @@
       cursor: pointer;
       font-size: 14px;
     }
-    .filter-button { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+    .filter-button {     transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease; }
     .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--accent); background-color: var(--surface-rose); color: var(--accent-hover); }
     .projects-list { display: grid; gap: 0; }
     .project {
@@ -161,8 +162,9 @@
       gap: clamp(24px, 5vw, 68px);
       padding: 28px 0;
       border-top: 1px solid var(--line);
+      transition: transform .28s ease, border-color .28s ease, background-color .28s ease;
     }
-    .project-featured { padding: 24px clamp(18px, 3vw, 32px); border-top: 0; border-left: 3px solid var(--accent); background-color: var(--surface-rose); }
+    .project-featured { padding: 24px clamp(18px, 3vw, 32px); border-top: 0; border-left: 3px solid var(--accent); background-color: var(--surface-rose); transition: transform .28s ease, background-color .28s ease; }
     .project-secondary { padding-block: 20px; }
     .project-preview { display: grid; min-height: 172px; align-self: start; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--surface-rose); }
     .project-featured .project-preview { min-height: 260px; }
@@ -229,6 +231,15 @@
 
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.65,.3,1), transform .6s cubic-bezier(.2,.65,.3,1); }
     .reveal.is-visible { opacity: 1; transform: none; }
+    .project.reveal { transition: opacity .6s cubic-bezier(.2,.65,.3,1), transform .3s ease, border-color .28s ease, background-color .28s ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(46, 33, 40, .1); }
+      .filter-button:hover { transform: translateY(-2px); }
+      .project:hover { border-color: var(--accent); transform: translateY(-3px); }
+      .project-featured:hover { background-color: #edcbd5; }
+      .portrait-frame:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(46, 33, 40, .1); transform: translateY(-3px); }
+    }
+    .button:active, .filter-button:active { transform: translateY(0) scale(.98); }
 
     dialog {
       width: min(980px, calc(100% - 28px));

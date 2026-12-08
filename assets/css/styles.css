@@ -164,10 +164,7 @@
       border-top: 1px solid var(--line);
       transition: transform .28s ease, border-color .28s ease, background-color .28s ease;
     }
-    .project-featured { padding: 24px clamp(18px, 3vw, 32px); border-top: 0; border-left: 3px solid var(--accent); background-color: var(--surface-rose); transition: transform .28s ease, background-color .28s ease; }
-    .project-secondary { padding-block: 20px; }
     .project-preview { display: grid; min-height: 172px; align-self: start; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--surface-rose); }
-    .project-featured .project-preview { min-height: 260px; }
     .project-preview img { display: block; width: 100%; height: 100%; max-height: 360px; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .35s ease; }
     .project-preview:hover img { transform: scale(1.025); }
     .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; margin-bottom: 7px; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
@@ -236,7 +233,6 @@
       .button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(46, 33, 40, .1); }
       .filter-button:hover { transform: translateY(-2px); }
       .project:hover { border-color: var(--accent); transform: translateY(-3px); }
-      .project-featured:hover { background-color: #edcbd5; }
       .portrait-frame:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(46, 33, 40, .1); transform: translateY(-3px); }
       .portrait-frame:hover .portrait-image { border-color: var(--accent); }
     }
@@ -318,7 +314,6 @@
       .skill-group { grid-template-columns: 1fr; gap: 9px; }
       .project { grid-template-columns: minmax(145px, .72fr) minmax(0, 1.28fr); gap: 20px; }
       .project-preview { min-height: 150px; }
-      .project-featured .project-preview { min-height: 190px; }
       .roadmap-list { grid-template-columns: 1fr; gap: 14px; }
       .education-list { gap: 0 20px; }
       .contact-layout { gap: 18px; }

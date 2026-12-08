@@ -336,8 +336,7 @@
       .projects-intro { align-items: start; flex-direction: column; gap: 11px; }
       .projects-intro p { font-size: 15px; }
       .project { grid-template-columns: 1fr; gap: 15px; padding: 22px 0; }
-      .project-featured { padding: 20px; }
-      .project-preview, .project-featured .project-preview { min-height: 190px; }
+      .project-preview { min-height: 190px; }
       .project-title { font-size: 28px; }
       .roadmap-heading { margin-top: 55px; }
       .timeline-item { grid-template-columns: 1fr; gap: 5px; padding: 18px 0; }

@@ -25,6 +25,8 @@ Dans PowerShell, à la racine du dossier, lancer `py -m http.server 8000`, puis 
 
 Sans configuration Supabase, le portfolio lit `data.json` et l’administration est désactivée. Le bouton **Mon espace** apparaît uniquement lorsque la configuration est complète. Il ouvre un formulaire de connexion ; le tableau de bord n’est montré qu’après authentification du compte autorisé.
 
+Le formulaire de contact prépare un courriel dans l’application de messagerie du visiteur (`mailto:`) ; le site ne transmet pas directement les données et n’utilise aucun service tiers.
+
 ## Activer l’espace privé Supabase
 
 1. Créer un projet Supabase.

@@ -110,6 +110,23 @@
         </div>
         <div class="contact-main">
           <p>Pour une alternance, un premier poste en Data Engineering ou un échange autour d’un projet data.</p>
+          <form class="contact-form" id="contact-form">
+            <label class="contact-field">
+              <span>Votre nom</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <label class="contact-field">
+              <span>Votre adresse e-mail</span>
+              <input type="email" name="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label class="contact-field">
+              <span>Votre message</span>
+              <textarea name="message" rows="5" maxlength="2000" required></textarea>
+            </label>
+            <button class="button button-primary" type="submit">Ouvrir ma messagerie</button>
+            <p class="contact-form-note">Votre application de messagerie s’ouvrira avec le message prérempli ; vous pourrez le vérifier puis l’envoyer.</p>
+            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+          </form>
           <p class="contact-email" id="contact-email"></p>
           <div class="contact-links" id="contact-links"></div>
         </div>

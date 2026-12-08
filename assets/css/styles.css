@@ -208,6 +208,13 @@
     .contact-main p { max-width: var(--measure); margin-bottom: 15px; }
     .contact-email { color: var(--accent); font-size: 18px; font-weight: 600; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 15px; }
+    .contact-form { display: grid; max-width: 620px; gap: 14px; margin: 24px 0 28px; }
+    .contact-field { display: grid; gap: 6px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .contact-field input, .contact-field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; }
+    .contact-field input { min-height: 46px; }
+    .contact-field textarea { min-height: 140px; resize: vertical; }
+    .contact-form .button { justify-self: start; }
+    .contact-form-note, .contact-form-status { margin: 0; color: var(--muted); font-size: 14px; }
 
     .site-footer { padding: 20px 0; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }

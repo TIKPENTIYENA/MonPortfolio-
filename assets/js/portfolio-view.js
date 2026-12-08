@@ -204,8 +204,27 @@ function renderEducation(data) {
   }
 }
 
+function bindContactForm() {
+  const form = $("#contact-form");
+  if (form.dataset.mailtoBound === "true") return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const recipient = $("#contact-email").textContent.trim();
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const subject = `Message depuis le portfolio - ${name}`;
+    const body = `Nom : ${name}\nAdresse e-mail : ${email}\n\n${message}`;
+    $("#contact-form-status").textContent = "Votre messagerie va s’ouvrir avec le message prérempli. Vérifiez-le puis envoyez-le.";
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  form.dataset.mailtoBound = "true";
+}
+
 export function renderSite(data) {
   renderProfile(data);
+  bindContactForm();
   renderSkills(data);
   renderProjects(data);
   renderRoadmap(data);

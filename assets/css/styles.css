@@ -106,7 +106,7 @@
     .hero-search strong { color: var(--ink); font-weight: 600; }
     .portrait-frame { width: 100%; max-width: 310px; justify-self: end; margin: 0; }
     .portrait-frame.is-empty { aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); background: var(--surface-rose); }
-    .portrait-image { display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); object-fit: cover; }
+    .portrait-image { display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); object-fit: cover; transition: border-color .28s ease; }
     .portrait-frame { transition: transform .28s ease, box-shadow .28s ease, background-color .28s ease, border-color .28s ease; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 33px; color: var(--muted); font-size: 14px; }
 
@@ -238,6 +238,7 @@
       .project:hover { border-color: var(--accent); transform: translateY(-3px); }
       .project-featured:hover { background-color: #edcbd5; }
       .portrait-frame:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(46, 33, 40, .1); transform: translateY(-3px); }
+      .portrait-frame:hover .portrait-image { border-color: var(--accent); }
     }
     .button:active, .filter-button:active { transform: translateY(0) scale(.98); }
 

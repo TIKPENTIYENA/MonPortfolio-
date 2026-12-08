@@ -86,15 +86,13 @@ import { SUPABASE_ANON_KEY, SUPABASE_OWNER_ID, SUPABASE_URL } from "./supabase-c
       },
       projects: {
         heading: "Projet",
-        defaults: { title: "", category: "Data", status: "complete", featured: false, secondary: false, context: "", role: "", stack: [], result: "", links: [], screenshotUrl: "" },
+        defaults: { title: "", category: "Data", status: "complete", featured: false, secondary: false, context: "", stack: [], links: [], screenshotUrl: "" },
         fields: [
           { key: "title", label: "Titre", required: true },
           { key: "category", label: "Catégorie", type: "select", options: [["Back-end", "Back-end"], ["Data", "Data"], ["Web", "Web"]] },
           { key: "status", label: "Statut", type: "select", options: [["complete", "Terminé"], ["in-progress", "En cours"]] },
-          { key: "context", label: "Contexte / problème", type: "textarea", required: true, wide: true },
-          { key: "role", label: "Mon rôle et mes actions", type: "textarea", required: true, wide: true },
+          { key: "context", label: "Description du projet", type: "textarea", required: true, wide: true },
           { key: "stack", label: "Technologies (séparées par des virgules)", type: "textarea", format: "list", wide: true },
-          { key: "result", label: "Résultat", type: "textarea", required: true, wide: true },
           { key: "links", label: "Liens (un par ligne : libellé | URL HTTPS)", type: "textarea", format: "links", wide: true },
           { key: "screenshotUrl", label: "URL HTTPS de la capture réelle", type: "url", wide: true },
           { key: "featured", label: "Projet phare", type: "checkbox" },

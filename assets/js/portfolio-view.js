@@ -129,11 +129,7 @@ function renderProjects(data) {
     body.append(meta);
     appendText(body, "h3", "project-title", project.title);
     const fields = create("div", "project-fields");
-    fields.append(
-      createProjectField("Contexte", project.context),
-      createProjectField("Mon rôle", project.role),
-      createProjectField("Résultat", project.result)
-    );
+    fields.append(createProjectField("Description", project.context));
     body.append(fields);
     const stack = create("ul", "project-stack");
     stack.setAttribute("aria-label", "Technologies utilisées");
@@ -162,7 +158,6 @@ function renderRoadmap(data) {
     const item = create("article", "roadmap-item");
     appendText(item, "h4", "", project.title);
     appendText(item, "p", "", project.context);
-    appendText(item, "p", "", project.role);
     const stack = create("ul", "project-stack");
     for (const technology of project.stack || []) appendText(stack, "li", "", technology);
     item.append(stack);

@@ -52,9 +52,7 @@ export function assertPortfolio(data) {
   for (const project of data.projects) {
     if (!isObject(project)) throw new Error("Chaque projet doit être un objet valide.");
     requireText(project, "title", "Le titre du projet");
-    requireText(project, "context", `Le contexte du projet « ${project.title} »`);
-    requireText(project, "role", `Le rôle du projet « ${project.title} »`);
-    requireText(project, "result", `Le résultat du projet « ${project.title} »`);
+    requireText(project, "context", `La description du projet « ${project.title} »`);
     if (!["Back-end", "Data", "Web"].includes(project.category)) throw new Error("Chaque projet doit avoir une catégorie valide.");
     if (!["complete", "in-progress"].includes(project.status)) throw new Error(`Statut invalide pour le projet « ${project.title} ».`);
     if (typeof project.featured !== "boolean" || typeof project.secondary !== "boolean") {

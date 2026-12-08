@@ -50,9 +50,7 @@
       "featured": true,
       "secondary": false,
       "context": "Recommander des centres de santé selon la géolocalisation et les besoins médicaux.",
-      "role": "Modélisation de la base PostgreSQL, conception de l’API REST et développement de l’algorithme de recommandation.",
       "stack": ["Python", "Django", "PostgreSQL", "React.js", "Leaflet"],
-      "result": "Projet de recommandation géolocalisée. Résultats d’usage et mesures d’impact à documenter.",
       "links": [],
       "screenshotUrl": ""
     },
@@ -63,9 +61,7 @@
       "featured": false,
       "secondary": false,
       "context": "Application web métier nécessitant une attention particulière aux performances et à l’accès aux données.",
-      "role": "Contribution à l’optimisation de l’application : analyse des requêtes SQL et du cache.",
       "stack": ["Symfony 6", "Doctrine ORM", "SQL", "Cache"],
-      "result": "Gains de performance à quantifier avec une mesure avant/après.",
       "links": [
         { "label": "Site", "url": "https://anadeb.tg/" }
       ],
@@ -78,9 +74,7 @@
       "featured": false,
       "secondary": true,
       "context": "Site institutionnel complet pour présenter une organisation et ses actions.",
-      "role": "Conception et réalisation du site.",
       "stack": ["WordPress"],
-      "result": "Site institutionnel livré.",
       "links": [
         { "label": "Site", "url": "https://zontalomemillenium.tg/" }
       ],
@@ -93,9 +87,7 @@
       "featured": false,
       "secondary": true,
       "context": "Web magazine pour publier et consulter des contenus éditoriaux.",
-      "role": "Conception et réalisation du site.",
       "stack": ["WordPress"],
-      "result": "Web magazine livré.",
       "links": [
         { "label": "Site", "url": "https://solagnonmag.tg/" }
       ],
@@ -108,9 +100,7 @@
       "featured": false,
       "secondary": true,
       "context": "Faciliter la consultation d’un emploi du temps scolaire.",
-      "role": "Projet à documenter : préciser les fonctionnalités réalisées et ma contribution.",
       "stack": ["Technologies à préciser"],
-      "result": "Résultat à préciser.",
       "links": [],
       "screenshotUrl": ""
     },
@@ -121,9 +111,7 @@
       "featured": false,
       "secondary": true,
       "context": "Présenter un restaurant et ses informations en ligne.",
-      "role": "Projet à documenter : préciser les fonctionnalités réalisées et ma contribution.",
       "stack": ["Technologies à préciser"],
-      "result": "Résultat à préciser.",
       "links": [],
       "screenshotUrl": ""
     },
@@ -134,9 +122,7 @@
       "featured": false,
       "secondary": false,
       "context": "Construire un flux depuis une API ouverte jusqu’à un tableau de bord.",
-      "role": "Feuille de route : ingestion, orchestration Airflow, stockage PostgreSQL ou BigQuery, transformations et tests qualité dbt.",
       "stack": ["Airflow", "PostgreSQL / BigQuery", "dbt", "Docker", "GitHub Actions"],
-      "result": "En cours. Non présenté comme terminé.",
       "links": [],
       "screenshotUrl": ""
     },
@@ -147,9 +133,7 @@
       "featured": false,
       "secondary": false,
       "context": "Comparer le traitement d’un jeu de données avec PySpark et pandas.",
-      "role": "Mesurer et documenter les performances sur un même jeu de données.",
       "stack": ["PySpark", "pandas", "Python"],
-      "result": "En cours. Mesures à réaliser.",
       "links": [],
       "screenshotUrl": ""
     },
@@ -160,9 +144,7 @@
       "featured": false,
       "secondary": false,
       "context": "Explorer une chaîne RAG à partir de documents.",
-      "role": "Feuille de route : ingestion, embeddings et recherche sémantique avec PostgreSQL et pgvector.",
       "stack": ["Python", "PostgreSQL", "pgvector", "RAG"],
-      "result": "En cours. Non présenté comme terminé.",
       "links": [],
       "screenshotUrl": ""
     }

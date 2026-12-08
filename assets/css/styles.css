@@ -170,7 +170,7 @@
     .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; margin-bottom: 7px; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
     .project-status { color: var(--muted); }
     .project-title { margin: 0 0 12px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.16; }
-    .project-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 25px; }
+    .project-fields { display: block; }
     .project-field h4 { margin: 0 0 3px; color: var(--soft); font: 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
     .project-field p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.62; }
     .project-stack { display: flex; flex-wrap: wrap; gap: 5px 13px; margin: 13px 0 0; padding: 0; list-style: none; color: var(--ink); font-size: 14px; }
@@ -338,7 +338,6 @@
       .project { grid-template-columns: 1fr; gap: 15px; padding: 22px 0; }
       .project-featured { padding: 20px; }
       .project-preview, .project-featured .project-preview { min-height: 190px; }
-      .project-fields { grid-template-columns: 1fr; gap: 9px; }
       .project-title { font-size: 28px; }
       .roadmap-heading { margin-top: 55px; }
       .timeline-item { grid-template-columns: 1fr; gap: 5px; padding: 18px 0; }

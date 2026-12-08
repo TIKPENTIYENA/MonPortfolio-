@@ -2,12 +2,12 @@
       color-scheme: light;
       --paper: #faf6f2;
       --surface: #fffdfb;
-      --surface-rose: #f3dfe3;
+      --surface-rose: #f1d6de;
       --ink: #2e2128;
       --muted: #6f6068;
       --soft: #887b81;
-      --accent: #a63f5d;
-      --accent-hover: #85334b;
+      --accent: #9b3f5b;
+      --accent-hover: #742b43;
       --line: #eadfd8;
       --line-strong: #d7c7c0;
       --serif: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -26,7 +26,7 @@
     }
     button, input, textarea, select { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s ease; }
     a:hover { color: var(--accent-hover); }
     button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 3px solid var(--accent);
@@ -58,8 +58,21 @@
     .wordmark { color: var(--ink); font: 20px/1 var(--serif); letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
     .wordmark:hover { color: var(--accent); }
     .main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
-    .main-nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .main-nav a { position: relative; color: var(--muted); font-size: 14px; text-decoration: none; }
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -5px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
     .main-nav a:hover { color: var(--accent); }
+    .main-nav a:hover::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
 
     .hero { padding: clamp(64px, 10vw, 132px) 0 52px; border-bottom: 1px solid var(--line); }
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 330px); align-items: center; gap: clamp(44px, 10vw, 130px); }
@@ -97,6 +110,9 @@
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 33px; color: var(--muted); font-size: 14px; }
 
     .section { padding: clamp(68px, 9vw, 112px) 0; border-bottom: 1px solid var(--line); }
+    #competences, #parcours { background-color: var(--surface); }
+    #projets { background-color: #fffaf8; }
+    #contact { background-color: var(--surface-rose); }
     .editorial-layout { display: grid; grid-template-columns: minmax(175px, .7fr) minmax(0, 1.8fr); gap: clamp(38px, 9vw, 120px); }
     .section-label { margin: 5px 0 0; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
     .section-label-spaced { margin-top: 42px; }
@@ -114,7 +130,8 @@
     .inline-lists p { margin: 0; color: var(--muted); font-size: 15px; }
 
     .skills-list { display: grid; gap: 0; }
-    .skill-group { display: grid; grid-template-columns: minmax(145px, .7fr) minmax(0, 1.8fr); gap: clamp(28px, 6vw, 80px); padding: 22px 0; border-top: 1px solid var(--line); }
+    .skill-group { display: grid; grid-template-columns: minmax(145px, .7fr) minmax(0, 1.8fr); gap: clamp(28px, 6vw, 80px); padding: 22px 0; border-top: 1px solid var(--line); transition: border-color .25s ease; }
+    .skill-group:hover { border-color: var(--accent); }
     .skill-category { margin: 0; font-size: 25px; line-height: 1.3; }
     .skill-levels { display: grid; gap: 9px; }
     .skill-level { margin: 0; color: var(--muted); font-size: 16px; }
@@ -135,7 +152,8 @@
       cursor: pointer;
       font-size: 14px;
     }
-    .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+    .filter-button { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+    .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--accent); background-color: var(--surface-rose); color: var(--accent-hover); }
     .projects-list { display: grid; gap: 0; }
     .project {
       display: grid;
@@ -144,11 +162,12 @@
       padding: 28px 0;
       border-top: 1px solid var(--line);
     }
-    .project-featured { padding-top: 0; border-top: 0; }
+    .project-featured { padding: 24px clamp(18px, 3vw, 32px); border-top: 0; border-left: 3px solid var(--accent); background-color: var(--surface-rose); }
     .project-secondary { padding-block: 20px; }
     .project-preview { display: grid; min-height: 172px; align-self: start; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--surface-rose); }
     .project-featured .project-preview { min-height: 260px; }
-    .project-preview img { display: block; width: 100%; height: 100%; max-height: 360px; aspect-ratio: 16 / 10; object-fit: cover; }
+    .project-preview img { display: block; width: 100%; height: 100%; max-height: 360px; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .35s ease; }
+    .project-preview:hover img { transform: scale(1.025); }
     .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; margin-bottom: 7px; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
     .project-status { color: var(--muted); }
     .project-title { margin: 0 0 12px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.16; }
@@ -162,7 +181,8 @@
     .roadmap-heading h3 { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
     .roadmap-heading p { max-width: var(--measure); margin: 0 0 22px; color: var(--muted); font-size: 16px; }
     .roadmap-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .roadmap-item { padding-top: 12px; border-top: 1px solid var(--line-strong); }
+    .roadmap-item { padding-top: 12px; border-top: 1px solid var(--line-strong); transition: border-color .25s ease, transform .25s ease; }
+    .roadmap-item:hover { border-color: var(--accent); transform: translateY(-3px); }
     .roadmap-item h4 { margin: 0 0 6px; font: 23px/1.3 var(--serif); }
     .roadmap-item p { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
     .roadmap-item .project-stack { margin-top: 9px; color: var(--muted); }
@@ -309,7 +329,7 @@
       .projects-intro { align-items: start; flex-direction: column; gap: 11px; }
       .projects-intro p { font-size: 15px; }
       .project { grid-template-columns: 1fr; gap: 15px; padding: 22px 0; }
-      .project-featured { padding-top: 0; }
+      .project-featured { padding: 20px; }
       .project-preview, .project-featured .project-preview { min-height: 190px; }
       .project-fields { grid-template-columns: 1fr; gap: 9px; }
       .project-title { font-size: 28px; }

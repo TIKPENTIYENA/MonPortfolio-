@@ -63,7 +63,6 @@
 
     .hero { padding: clamp(64px, 10vw, 132px) 0 52px; border-bottom: 1px solid var(--line); }
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 330px); align-items: center; gap: clamp(44px, 10vw, 130px); }
-    .hero-layout.no-portrait { grid-template-columns: minmax(0, 1fr); }
     .eyebrow {
       margin: 0 0 21px;
       color: var(--accent);
@@ -101,7 +100,8 @@
     .button:disabled { cursor: not-allowed; opacity: .6; }
     .hero-search { margin: 25px 0 0; color: var(--muted); font-size: 13px; }
     .hero-search strong { color: var(--ink); font-weight: 600; }
-    .portrait-frame { width: 100%; max-width: 310px; justify-self: end; }
+    .portrait-frame { width: 100%; max-width: 310px; justify-self: end; margin: 0; }
+    .portrait-frame.is-empty { aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); background: var(--surface-rose); }
     .portrait-image { display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); object-fit: cover; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 33px; color: var(--muted); font-size: 12px; }
 

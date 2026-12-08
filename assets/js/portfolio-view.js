@@ -47,17 +47,19 @@ function renderProfile(data) {
   setVisibleText("#profile-interests", (profile.interests || []).join(", "));
   setVisibleText("#contact-email", profile.email);
   const photo = $("#profile-photo");
-  const portrait = photo.closest(".portrait-frame");
+  const portrait = $("#profile-photo-frame");
   if (profile.photoDataUrl) {
     photo.src = profile.photoDataUrl;
     photo.hidden = false;
-    portrait.hidden = false;
-    $(".hero-layout").classList.remove("no-portrait");
+    portrait.classList.remove("is-empty");
+    portrait.removeAttribute("role");
+    portrait.removeAttribute("aria-label");
   } else {
     photo.removeAttribute("src");
     photo.hidden = true;
-    portrait.hidden = true;
-    $(".hero-layout").classList.add("no-portrait");
+    portrait.classList.add("is-empty");
+    portrait.setAttribute("role", "img");
+    portrait.setAttribute("aria-label", "Emplacement réservé à la photo de profil");
   }
   const links = $("#contact-links");
   links.replaceChildren();

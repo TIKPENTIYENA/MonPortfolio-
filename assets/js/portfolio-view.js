@@ -73,21 +73,20 @@ function renderSkills(data) {
     for (const [level, label, className] of [["solid", "Maîtrisé", ""], ["learning", "En progression", "learning"]]) {
       const names = data.skills.filter((skill) => skill.category === category && skill.level === level).map((skill) => skill.name);
       if (!names.length) continue;
-      const line = create("p", `skill-level ${className}`);
+      const line = create("div", `skill-level ${className}`);
       appendText(line, "strong", "", label);
-      line.append(document.createTextNode(names.join(", ")));
+      const tags = create("ul", "skill-tags");
+      for (const name of names) {
+        for (const tool of name.split(",").map((item) => item.trim()).filter(Boolean)) {
+          appendText(tags, "li", "", tool);
+        }
+      }
+      line.append(tags);
       levels.append(line);
     }
     group.append(levels);
     root.append(group);
   }
-}
-
-function createProjectField(label, text) {
-  const field = create("div", "project-field");
-  appendText(field, "h4", "", label);
-  appendText(field, "p", "", text);
-  return field;
 }
 
 function renderProjectFilters(data) {
@@ -128,9 +127,7 @@ function renderProjects(data) {
     appendText(meta, "span", "project-status", "Terminé");
     body.append(meta);
     appendText(body, "h3", "project-title", project.title);
-    const fields = create("div", "project-fields");
-    fields.append(createProjectField("Description", project.context));
-    body.append(fields);
+    appendText(body, "p", "project-description", project.context);
     const stack = create("ul", "project-stack");
     stack.setAttribute("aria-label", "Technologies utilisées");
     for (const technology of project.stack || []) appendText(stack, "li", "", technology);
@@ -187,7 +184,7 @@ function renderExperience(data) {
 function renderEducation(data) {
   const root = $("#education-list");
   root.replaceChildren();
-  for (const item of data.education) {
+  for (const item of data.education.filter((entry) => entry.type === "certification")) {
     const article = create("article", "education-item");
     const kind = item.type === "certification" ? (item.status === "objective" ? "Objectif" : "Certification") : "Formation";
     appendText(article, "span", "education-kind", kind);

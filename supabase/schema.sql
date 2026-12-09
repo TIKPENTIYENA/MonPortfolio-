@@ -24,7 +24,7 @@ create policy "Portfolio owner can insert"
   to authenticated
   with check (
     auth.uid() = owner_id
-    and owner_id = '00000000-0000-0000-0000-000000000000'::uuid
+    and owner_id = '09c483ae-29bf-4f80-8ad5-c3ae934132ab'::uuid
   );
 drop policy if exists "Portfolio owner can update" on public.portfolio_content;
 create policy "Portfolio owner can update"
@@ -33,9 +33,9 @@ create policy "Portfolio owner can update"
   to authenticated
   using (
     auth.uid() = owner_id
-    and owner_id = '00000000-0000-0000-0000-000000000000'::uuid
+    and owner_id = '09c483ae-29bf-4f80-8ad5-c3ae934132ab'::uuid
   )
   with check (
     auth.uid() = owner_id
-    and owner_id = '00000000-0000-0000-0000-000000000000'::uuid
+    and owner_id = '09c483ae-29bf-4f80-8ad5-c3ae934132ab'::uuid
   );
